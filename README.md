@@ -1,30 +1,37 @@
 # Agent skills by Nur Ahmadi
 
-## Better Sidebar
+A collection of skills for reviewing and improving UI components in web and native apps. Pick the component you’re working on and give your coding agent a task to trace. The agent checks your existing code and design system, explains what it found, and waits for your approval before making changes.
 
-[Better Sidebar](skills/better-sidebar/SKILL.md) helps a coding agent review navigation in your application. It follows a concrete task through the existing components, routes and access rules. It reports evidence, proposes fixes and waits for your approval before editing files.
+## Available skills
 
-### Install
+| Skill | When to use it | Links |
+| --- | --- | --- |
+| [Better Sidebar](docs/better-sidebar.md) | Fix a flyout that closes too early, trace lost keyboard focus, or check why two views show different menu items for the same role. | [Source](skills/better-sidebar/SKILL.md) · [skills.sh](https://www.skills.sh/nrmadi02/skills/better-sidebar) |
 
-Run this command from the project you want to review and select your agent.
+## Installation
+
+From your project directory, choose which skills to install and which agents to use.
+
+```sh
+npx skills add nrmadi02/skills
+```
+
+List available skills without installing them.
+
+```sh
+npx skills add nrmadi02/skills --list
+```
+
+Install a single skill by name.
 
 ```sh
 npx skills add nrmadi02/skills --skill better-sidebar
 ```
 
-### Try it
+## Getting a useful review
 
-Invoke `/better-sidebar` in Claude Code or `$better-sidebar` in Codex. Describe a task the agent can reproduce.
+Describe the action you took, what you expected, and what happened instead. Include a route, file, or screenshot when the app has several versions of the same component.
 
-> Collapse the sidebar and open Transactions with the keyboard. Select Pending, then check where focus lands. Compare the links shown to a cashier and an auditor. Show me the findings before editing.
+> When I dismiss the popup with Escape, I expect focus to return to its trigger. Instead, the next Tab takes me to the top of the page. Trace the focus change and recommend the smallest fix.
 
-Approve individual findings by ID. For example, “Apply S1 only and keep the existing router and design tokens.”
-
-### What the review covers
-
-- [Architecture and permissions](skills/better-sidebar/references/architecture.md)
-- [Keyboard, pointer and touch interactions](skills/better-sidebar/references/interaction.md)
-- [Animation and performance](skills/better-sidebar/references/motion.md)
-- [Visual quality and verification](skills/better-sidebar/references/quality.md)
-
-The skill contains Markdown instructions and references. It runs no installation scripts.
+Review the findings and choose which ones to apply. You can approve a single fix and ask the agent to repeat the original steps to verify it.
