@@ -18,7 +18,7 @@ Turn taste into evidence. Replace “spacing feels off” with a comparison such
 
 ## Choose checks that could catch the original defect
 
-Use the relevant rows. Add a project-specific case for unfamiliar patterns. Record which checks ran and which remain manual.
+Use the relevant rows. Add a project-specific case for unfamiliar patterns. Record which checks ran and which remain manual. For accessibility findings, follow the [evidence procedure](accessibility.md#collect-evidence) and record the platform, inputs, active state and limitations.
 
 | Exercise | Observable outcome |
 | --- | --- |
@@ -28,6 +28,8 @@ Use the relevant rows. Add a project-specific case for unfamiliar patterns. Reco
 | Open with the header toggle in hover mode, then leave or resize | The declared pinning policy holds. Width changes do not silently turn a preview into a permanent panel |
 | Switch presentation repeatedly during animation | No forced open-then-close frame, leftover backdrop, scroll lock or invisible focus stop |
 | Navigate by keyboard, dismiss, then tab onward | Focus is visible and predictable. Non-modal navigation can be exited. A modal contains traversal until closed |
+| Close with Escape, then reopen and follow a link | Cancellation returns to a meaningful trigger. Navigation follows the router policy. A delayed close does not reclaim focus |
+| Inspect the same control expanded, collapsed and during dismissal | The accessible name survives collapse, state reflects visibility and outgoing content cannot be activated |
 | Tap without hover, select a destination, use Back | The route and panel reflect the intended mobile history behavior |
 | Enter by deep link, switch context, go back while data is pending | Selection, menu, badges and actions all correspond to the latest valid context |
 | Change roles while a restricted group is open | Disallowed controls cannot retain focus or be activated. A valid fallback remains available |

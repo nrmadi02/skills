@@ -1,6 +1,6 @@
 ---
 name: better-sidebar
-description: Audit, design, or improve sidebars, navigation rails, drawers, side panels, and nested flyouts across web and native apps. Use for sidebar UX, visual consistency, motion, keyboard and focus bugs, responsive behavior, contextual navigation, performance, or refactoring menu and permission logic. Review first and wait for approval before editing. Also applies to requests like "rapikan sidebar saya".
+description: Audit, design, or improve sidebars, navigation rails, drawers, side panels, and nested flyouts across web and native apps. Use for sidebar UX, visual consistency, motion, accessibility, keyboard and focus bugs, responsive behavior, contextual navigation, performance, or refactoring menu and permission logic. Review first and wait for approval before editing. Also applies to requests like "rapikan sidebar saya".
 ---
 
 # Better Sidebar
@@ -37,32 +37,30 @@ Distinguish observed behavior from code inference. Label any untested hypothesis
 | --- | --- |
 | Why is a destination present, missing, stale, or active? Is the code hard to change? | [Architecture and permissions](references/architecture.md) |
 | How should the panel respond to hover, touch, focus, keyboard, and viewport changes? | [Interaction and accessibility](references/interaction.md) |
+| Which accessibility requirements apply? How can I test keyboard access, screen readers or contrast? | [Accessibility evidence and web standards](references/accessibility.md) |
 | Why does it jump, flash, lag, or keep moving after the action ends? | [Motion and performance](references/motion.md) |
 | Does it fit this design system? What would prove the improvement? | [Visual quality and verification](references/quality.md) |
 
-For a broad audit, cover all four areas proportionally. Follow evidence across areas when a symptom crosses boundaries.
+For a broad audit, cover all five areas proportionally. Follow evidence across areas when a symptom crosses boundaries.
 A familiar product reference conveys intent. Identify which behavior matters before adopting its conventions.
 Unusual or hybrid sidebars are valid. Describe their actual behavior without forcing them into a preset.
 
 ## 3. Recommend and stop
 
 Open with the highest-impact finding, or state that no actionable problem was found.
-For each material recommendation give it a stable ID and include the following details.
+Keep each finding short and give it a stable ID. Rank blocked tasks, access errors and lost work ahead of cosmetic issues. Rate impact independently of the evidence or WCAG level.
 
-- **Evidence** — file and symbol or a reproducible interaction, expected versus observed behavior.
-- **Impact** — who is affected and whether a task is blocked, degraded, or merely less polished.
-- **Change** — the smallest effective fix, what stays intact, and any meaningful trade-off or dependency.
-- **Check** — a concrete success condition that can fail before the change.
+- **ID, impact and symptom.** High for blocked or unsafe actions, medium for a degraded task with a workaround, low for minor friction. Say who is affected.
+- **Evidence.** Cite the file and symbol when available. Give the shortest reproduction, expected and actual results, and distinguish observed behavior from code inference. Name any missing check.
+- **Basis.** Separate applicable requirements from interaction guidance and design preferences. For a standards claim cite the specific rule, scope and evidence, including relevant exceptions.
+- **Change and check.** Give the smallest effective fix, what stays intact, trade-offs and a repeatable check that can fail before the fix. Offer alternatives only when they change the outcome.
 
-Rank access errors, unreachable destinations, and lost work ahead of cosmetic details.
-Separate confirmed defects from optional design choices. Present alternatives only when they change the outcome.
-For a new build, replace defect claims with the proposed behavior, assumptions, and acceptance checks.
+For a new build, replace defect claims with proposed behavior, assumptions and acceptance checks.
 
-Use this example only as a guide to the level of detail.
+Example with fictional evidence
 
-> **S1 · High** — Selecting a child rebuilds the compact list with its parent expanded for one frame.
-> Icons below it move before settling. Keep the rail mounted and update selection independently.
-> Check the icons' vertical positions throughout selection and verify the correct branch opens later.
+> **S1 · Medium · Dismissing the flyout restarts keyboard navigation.** In `SidebarFlyout.tsx`, `close()` removes the focused link on Escape. In the keyboard test the next Tab reached the site logo, forcing users through the header again.
+> The [APG disclosure example](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) recommends returning to the trigger. Restore focus to the surviving trigger on cancellation. Verify Escape then Tab reaches the next control. Test selecting a link separately.
 
 **Stop here.** Ask which IDs the user approves. Wait for their response before making changes.
 An initial request to fix or build starts the review. Approval concerns the recommendations the user has seen.

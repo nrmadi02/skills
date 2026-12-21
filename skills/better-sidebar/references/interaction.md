@@ -17,17 +17,32 @@ Keep preferences, live interaction, and animation progress separate. Derive geom
 
 ## Match semantics to the control
 
-For web navigation, start with a labeled navigation landmark, lists, real links and disclosure buttons. Mark the current link with `aria-current="page"` where applicable. Use a separate disclosure control if the parent also navigates. Expose expansion state and keep any control references valid. Give icon-only controls stable accessible names. Hide decorative duplicates from assistive technology.
+For web navigation, start with a labeled navigation landmark, lists, real links and disclosure buttons. Mark the current link with `aria-current="page"` where applicable. Use a separate disclosure control if the parent also navigates. On a disclosure button, keep `aria-expanded` in sync with visibility. If using `aria-controls`, reference the correct unique ID. Preserve built-in semantics when a native control already exposes the state. Give icon-only controls stable accessible names. Hide decorative duplicates from assistive technology.
 
 | Pattern | Expected behavior |
 | --- | --- |
 | Ordinary links and disclosures | Tab and Shift+Tab follow meaningful order. Enter follows a link. Enter or Space toggles a button. Optional arrow shortcuts supplement normal navigation. |
 | Non-modal anchored list | Make every child reachable from its trigger, including across portals. Escape dismisses the transient layer and restores the trigger when appropriate. Preserve a way to tab out. |
-| Application menu, tree, or toolbar | Use its full established focus and arrow-key model only when the product genuinely implements that widget. Respect direction, orientation and existing library behavior. |
+| Collapsed icon rail | Keep names when labels disappear. A leaf follows its link, a group exposes an operable trigger. Test Enter or Space without hover, then Tab into a disclosure. |
+| Nested flyout | Escape closes the deepest transient panel first and restores its live trigger. A second Escape can dismiss the parent. Test reverse traversal and avoid closing an ancestor while focus enters a child portal. |
+| [Application menu](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) | For a real menu widget, move focus into the open menu, use arrows according to orientation and Escape back to the parent. Tab leaves the composite. Ordinary site links do not need menu roles. |
+| [Tree](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) | For a vertical tree, Up/Down traverse visible nodes. Right expands or enters a branch. Left collapses or moves to its parent. Respect the tree's distinct focus and selection model. |
+| [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) | Tab enters and leaves the group. Test arrow movement along its axis and preserve keys needed by embedded controls. |
 | Modal drawer or sheet | Give it a name, move focus inside, contain keyboard traversal, make the background unavailable, provide a visible close control, and support Escape or platform Back. Restore focus to a visible opener or the next logical destination. |
 | Persistent or non-modal panel | Allow focus to move between panel and content. Preserve an accessible way to reopen a fully hidden panel. |
 
 On native platforms use the equivalent navigation, disclosure, focus, back, accessibility and reduced-motion APIs. Check keyboard, screen reader and touch behavior separately. Keep existing component-library keyboard handling unless a demonstrated gap needs correction.
+
+## Trace cancellation, navigation and removal separately
+
+Record the focused control, current destination and open branches before and after each action. Test the next Tab and Shift+Tab as well as the immediate result. Use the [accessibility guide](accessibility.md) for evidence and applicability.
+
+- **Cancel.** Restore a visible trigger for keyboard dismissal when appropriate. If it disappeared, choose the nearest meaningful surviving control. A pointer leaving a panel should not steal focus from another task.
+- **Select.** Preserve the router's focus policy. In a client-routed shell, a new heading may be the logical destination. Verify the replacement content is available before moving focus and prevent exit callbacks from moving it back.
+- **Change context.** Try a deep link, Back and a workspace switch. Keep the route and current marker consistent as the sidebar changes. Leave unrelated focus alone. Test interrupted transitions and a late response from the previous context.
+- **Remove a focused action.** With approved fixtures, revoke access while Refunds has focus. Prevent activation immediately. If the group survives, consider its trigger or an adjacent permitted item. If the group disappears, choose a valid sibling or the fallback page heading. Recheck after rendering and after animation cleanup. Do not expose revoked content or focus hidden nodes.
+
+Keep the component library's established keyboard model and account for directionality. Avoid intercepting a global key when only the active layer owns it.
 
 ## Follow the pointer all the way to the child
 
