@@ -7,6 +7,7 @@ A collection of skills for reviewing and improving UI components in web and nati
 | Skill | When to use it | Links |
 | --- | --- | --- |
 | [Better Sidebar](docs/better-sidebar.md) | Fix a flyout that closes too early, trace lost keyboard focus, or check why two views show different menu items for the same role. | [Source](skills/better-sidebar/SKILL.md) · [skills.sh](https://www.skills.sh/nrmadi02/skills/better-sidebar) |
+| [Better Select](docs/better-select.md) | Audit cramped chevrons, long-label collisions, keyboard or FormData bugs, and glitchy popup animations, or choose between native and custom selects from scratch. | [Source](skills/better-select/SKILL.md) · [skills.sh](https://www.skills.sh/nrmadi02/skills/better-select) |
 
 ## Installation
 
@@ -26,6 +27,7 @@ Install a single skill by name.
 
 ```sh
 npx skills add nrmadi02/skills --skill better-sidebar
+npx skills add nrmadi02/skills --skill better-select
 ```
 
 ## Getting a useful review
